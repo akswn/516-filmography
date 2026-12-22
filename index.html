@@ -1,463 +1,504 @@
 
 
+
 <!DOCTYPE html>
-
 <html lang="ko">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>JU JIHOON FILMOGRAPHY</title>
+<title>JU JI HOON FILMOGRAPHY</title>
 
 <style>
-
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
-
   margin: 0;
-
-  padding: 20px;
-
-  background: #111;
-
+  background: #0b0b0b;
   color: #f5f5f5;
-
   font-family: Arial, sans-serif;
-
 }
 
 header {
-
-  display: flex;
-
-  justify-content: space-between;
-
-  align-items: center;
-
-  margin: 12px 0 24px;
-
+  padding: 35px 20px 25px;
+  text-align: center;
 }
 
-h1 {
-
-  font-size: 23px;
-
+header h1 {
+  font-size: 27px;
+  letter-spacing: 3px;
   margin: 0;
-
-  letter-spacing: 1px;
-
 }
 
-header span {
-
-  color: #999;
-
+header p {
+  color: #888;
   font-size: 12px;
-
+  letter-spacing: 3px;
+  margin-top: 10px;
 }
 
-.search {
+.summary {
+  color: #999;
+  font-size: 12px;
+  margin-top: 20px;
+}
 
+.controls {
+  padding: 10px 16px 20px;
+  max-width: 700px;
+  margin: auto;
+}
+
+input {
   width: 100%;
-
-  padding: 14px;
-
-  background: #242424;
-
-  border: 1px solid #383838;
-
-  border-radius: 12px;
-
+  padding: 13px;
+  background: #191919;
+  border: 1px solid #333;
+  border-radius: 5px;
   color: white;
-
-  font-size: 15px;
-
-  margin-bottom: 18px;
-
-}
-
-.stats {
-
-  color: #aaa;
-
-  font-size: 13px;
-
-  margin-bottom: 20px;
-
+  font-size: 14px;
+  outline: none;
 }
 
 .filters {
-
   display: flex;
-
   gap: 8px;
-
-  margin-bottom: 20px;
-
+  margin-top: 12px;
 }
 
 .filters button {
-
-  background: #252525;
-
-  color: #ccc;
-
-  border: 1px solid #444;
-
-  padding: 9px 14px;
-
-  border-radius: 20px;
-
+  flex: 1;
+  padding: 10px 5px;
+  background: #1b1b1b;
+  border: 1px solid #333;
+  color: #aaa;
+  border-radius: 4px;
+  font-size: 12px;
 }
 
 .filters button.active {
-
   background: #eee;
-
   color: #111;
-
 }
 
 .grid {
-
   display: grid;
-
   grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  gap: 13px;
-
+  gap: 22px 12px;
+  padding: 5px 14px 50px;
+  max-width: 700px;
+  margin: auto;
 }
 
 .movie {
-
+  min-width: 0;
   position: relative;
-
-  overflow: hidden;
-
-  background: #222;
-
-  border-radius: 13px;
-
-  border: 1px solid #333;
-
 }
 
 .poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: #202020;
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
 
-  height: 190px;
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
-  background: linear-gradient(145deg,#454545,#171717);
-
+.poster-placeholder {
+  height: 100%;
   display: flex;
-
-  align-items: center;
-
+  flex-direction: column;
   justify-content: center;
-
-  color: #777;
-
-  text-align: center;
-
+  align-items: center;
   padding: 12px;
-
-  font-size: 14px;
-
+  text-align: center;
+  color: #aaa;
+  background: linear-gradient(145deg, #292929, #111);
 }
 
-.info {
-
-  padding: 11px;
-
+.poster-placeholder span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  color: #666;
 }
 
-.info h3 {
-
-  font-size: 14px;
-
-  margin: 0 0 7px;
-
-  line-height: 1.4;
-
-}
-
-.info p {
-
-  color: #999;
-
-  font-size: 12px;
-
-  margin: 0;
-
+.poster-placeholder strong {
+  font-size: 17px;
+  line-height: 1.5;
 }
 
 .check {
-
   position: absolute;
-
-  top: 9px;
-
-  right: 9px;
-
-  width: 28px;
-
-  height: 28px;
-
-  border: 2px solid white;
-
+  top: 8px;
+  right: 8px;
+  width: 27px;
+  height: 27px;
+  border: 1px solid #aaa;
   border-radius: 50%;
-
-  background: #2229;
-
+  background: rgba(0,0,0,.65);
   color: white;
-
-  font-size: 17px;
-
-  cursor: pointer;
-
+  font-size: 15px;
+  z-index: 2;
 }
 
 .check.done {
+  background: white;
+  color: black;
+  border-color: white;
+}
 
-  background: #eee;
+.info {
+  padding-top: 10px;
+}
 
-  color: #111;
+.info h3 {
+  font-size: 14px;
+  margin: 0 0 6px;
+  line-height: 1.4;
+  font-weight: 600;
+}
 
+.info p {
+  font-size: 11px;
+  color: #888;
+  margin: 0;
 }
 
 .empty {
-
-  color: #888;
-
+  grid-column: 1 / -1;
   text-align: center;
-
-  padding: 30px;
-
+  padding: 50px 10px;
+  color: #777;
+  font-size: 13px;
 }
 
+footer {
+  text-align: center;
+  color: #555;
+  padding: 20px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
 </style>
-
 </head>
 
 <body>
 
 <header>
-
-  <div>
-
-    <h1>JU JIHOON</h1>
-
-    <span>FILMOGRAPHY</span>
-
-  </div>
-
-  <span>🎬 ARCHIVE</span>
-
+  <h1>JU JI HOON</h1>
+  <p>FILMOGRAPHY</p>
+  <div class="summary" id="summary"></div>
 </header>
 
-<input
+<section class="controls">
+  <input
+    id="search"
+    type="text"
+    placeholder="작품명 검색..."
+  >
 
-  class="search"
+  <div class="filters">
+    <button class="active" data-filter="전체">전체</button>
+    <button data-filter="영화">영화</button>
+    <button data-filter="드라마">드라마</button>
+    <button data-filter="시청완료">시청완료</button>
+  </div>
+</section>
 
-  id="search"
+<main class="grid" id="list"></main>
 
-  placeholder="작품 제목 검색..."
-
->
-
-<div class="stats" id="stats"></div>
-
-<div class="filters">
-
-  <button class="active" data-filter="all">전체</button>
-
-  <button data-filter="영화">영화</button>
-
-  <button data-filter="드라마">드라마</button>
-
-</div>
-
-<div class="grid" id="grid"></div>
+<footer>
+  JU JI HOON FILMOGRAPHY
+</footer>
 
 <script>
 
 const movies = [
 
-  {title:"궁",year:2006,type:"드라마",role:"이신"},
+  {
+    title:"궁", year:2006, type:"드라마",
+    role:"이신",
+    poster:"https://img1.daumcdn.net/thumb/R720x0/?fname=https://t1.daumcdn.net/liveboard/interstella-story/5d53e86df37a4bf9ba47008c4ca778c2.JPG"
+  },
 
-  {title:"마왕",year:2007,type:"드라마",role:"오승하"},
+  {
+    title:"마왕", year:2007, type:"드라마",
+    role:"오승하",
+    poster:"https://pimg.1px.tw/rebekahlo/1525187918-1099441108.jpg"
+  },
 
-  {title:"서양골동양과자점 앤티크",year:2008,type:"영화",role:"김진혁"},
+  {
+    title:"서양골동양과자점 앤티크", year:2008,
+    type:"영화", role:"김진혁",
+    poster:"https://i.pinimg.com/736x/34/1c/2b/341c2beb0a15954fa4d9902e330a8fe5.jpg"
+  },
 
-  {title:"키친",year:2009,type:"영화",role:"박두레"},
+  {
+    title:"키친", year:2009,
+    type:"영화", role:"박두레"
+  },
 
-  {title:"나는 왕이로소이다",year:2012,type:"영화",role:"충녕대군"},
+  {
+    title:"나는 왕이로소이다", year:2012,
+    type:"영화", role:"충녕대군 / 덕칠",
+    poster:"https://image.cine21.com/cine21/poster/2012/0702/17_22_52__4ff15a5c078ce.jpg"
+  },
 
-  {title:"다섯 손가락",year:2012,type:"드라마",role:"유지호"},
+  {
+    title:"다섯 손가락", year:2012,
+    type:"드라마", role:"유지호"
+  },
 
-  {title:"결혼전야",year:2013,type:"영화",role:"한경수"},
+  {
+    title:"결혼전야", year:2013,
+    type:"영화", role:"한경수",
+    poster:"https://img.sbs.co.kr/newsnet/etv/upload/2013/10/18/30000325820_500.jpg"
+  },
 
-  {title:"애정용의자",year:2014,type:"영화",role:"장한"},
+  {
+    title:"좋은 친구들", year:2014,
+    type:"영화", role:"인철"
+  },
 
-  {title:"좋은 친구들",year:2014,type:"영화",role:"정인철"},
+  {
+    title:"메디컬 탑팀", year:2013,
+    type:"드라마", role:"한승재"
+  },
 
-  {title:"간신",year:2015,type:"영화",role:"임숭재"},
+  {
+    title:"간신", year:2015,
+    type:"영화", role:"임숭재",
+    poster:"https://m.media-amazon.com/images/M/MV5BNWY5OWUxNGItMDU0Mi00MjZjLWFlZTctOTU4ODY4YzljYzc0XkEyXkFqcGdeQXVyNzMwOTY2NTI%40._V1_FMjpg_UX1000_.jpg"
+  },
 
-  {title:"아수라",year:2016,type:"영화",role:"문선모"},
+  {
+    title:"가면", year:2015,
+    type:"드라마", role:"최민우"
+  },
 
-  {title:"신과함께-죄와 벌",year:2017,type:"영화",role:"해원맥"},
+  {
+    title:"아수라", year:2016,
+    type:"영화", role:"문선모",
+    poster:"https://cdns.klimg.com/kapanlagi.com/p/paging/rekomendasi-drama-korea-action-tent-4-0a1579bf1a.jpg"
+  },
 
-  {title:"신과함께-인과 연",year:2018,type:"영화",role:"해원맥"},
+  {
+    title:"신과함께-죄와 벌", year:2017,
+    type:"영화", role:"해원맥"
+  },
 
-  {title:"공작",year:2018,type:"영화",role:"정무택"},
+  {
+    title:"공작", year:2018,
+    type:"영화", role:"정무택"
+  },
 
-  {title:"암수살인",year:2018,type:"영화",role:"강태오"},
+  {
+    title:"신과함께-인과 연", year:2018,
+    type:"영화", role:"해원맥"
+  },
 
-  {title:"킹덤",year:2019,type:"드라마",role:"이창"},
+  {
+    title:"암수살인", year:2018,
+    type:"영화", role:"강태오"
+  },
 
-  {title:"아이템",year:2019,type:"드라마",role:"강곤"},
+  {
+    title:"킹덤", year:2019,
+    type:"드라마", role:"이창"
+  },
 
-  {title:"킹덤 시즌2",year:2020,type:"드라마",role:"이창"},
+  {
+    title:"아이템", year:2019,
+    type:"드라마", role:"강곤"
+  },
 
-  {title:"하이에나",year:2020,type:"드라마",role:"윤희재"},
+  {
+    title:"하이에나", year:2020,
+    type:"드라마", role:"윤희재"
+  },
 
-  {title:"지리산",year:2021,type:"드라마",role:"강현조"},
+  {
+    title:"킹덤 시즌2", year:2020,
+    type:"드라마", role:"이창"
+  },
 
-  {title:"젠틀맨",year:2022,type:"영화",role:"지현수"},
+  {
+    title:"지리산", year:2021,
+    type:"드라마", role:"강현조"
+  },
 
-  {title:"비공식작전",year:2023,type:"영화",role:"김판수"},
+  {
+    title:"젠틀맨", year:2022,
+    type:"영화", role:"지현수"
+  },
 
-  {title:"탈출: 프로젝트 사일런스",year:2024,type:"영화",role:"조박"},
+  {
+    title:"비공식작전", year:2023,
+    type:"영화", role:"김판수"
+  },
 
-  {title:"사랑은 외나무다리에서",year:2024,type:"드라마",role:"석지원"},
+  {
+    title:"지배종", year:2024,
+    type:"드라마", role:"우채운"
+  },
 
-  {title:"조명가게",year:2024,type:"드라마",role:"정원영"},
+  {
+    title:"탈출: 프로젝트 사일런스", year:2024,
+    type:"영화", role:"조박"
+  },
 
-  {title:"중증외상센터",year:2025,type:"드라마",role:"백강혁"},
+  {
+    title:"사랑은 외나무다리에서", year:2024,
+    type:"드라마", role:"석지원"
+  },
 
-  {title:"클라이맥스",year:2026,type:"드라마",role:"방태섭"}
+  {
+    title:"조명가게", year:2024,
+    type:"드라마", role:"정원영"
+  },
+
+  {
+    title:"중증외상센터", year:2025,
+    type:"드라마", role:"백강혁"
+  },
+
+  {
+    title:"클라이맥스", year:2026,
+    type:"드라마", role:"방태섭"
+  },
+
+  {
+    title:"재혼 황후", year:2026,
+    type:"드라마", role:"소비에슈"
+  }
 
 ];
 
 let watched = JSON.parse(
-
-  localStorage.getItem("jujihoon-watched") || "[]"
-
+  localStorage.getItem("watched") || "[]"
 );
 
-let filter = "all";
+let currentFilter = "전체";
+
+const list = document.getElementById("list");
+const search = document.getElementById("search");
+const summary = document.getElementById("summary");
 
 function render() {
 
-  const search = document
+  const keyword = search.value.trim().toLowerCase();
 
-    .getElementById("search").value.toLowerCase();
+  let filtered = movies.filter(m => {
 
-  const list = movies.filter(m =>
+    const matchesSearch =
+      m.title.toLowerCase().includes(keyword) ||
+      m.role.toLowerCase().includes(keyword);
 
-    (filter === "all" || m.type === filter) &&
+    const matchesFilter =
+      currentFilter === "전체" ||
+      (currentFilter === "시청완료" && watched.includes(m.title)) ||
+      m.type === currentFilter;
 
-    (m.title.toLowerCase().includes(search) ||
+    return matchesSearch && matchesFilter;
 
-     m.role.toLowerCase().includes(search))
+  });
 
-  );
+  summary.textContent =
+    `${movies.length} WORKS · ${watched.length} WATCHED`;
 
-  document.getElementById("stats").textContent =
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty">검색 결과가 없습니다.</div>';
+    return;
+  }
 
-    movies.length + "개 작품 · " + watched.length +
+  list.innerHTML = filtered.map(m => {
 
-    "개 시청 완료";
+    const done = watched.includes(m.title);
 
-  document.getElementById("grid").innerHTML =
+    const poster = m.poster
+      ? `<img src="${m.poster}" alt="${m.title} 포스터"
+           onerror="this.parentElement.innerHTML='<div class=poster-placeholder><span>JU JI HOON</span><strong>${m.title}</strong></div>'">`
+      : `<div class="poster-placeholder">
+           <span>JU JI HOON</span>
+           <strong>${m.title}</strong>
+         </div>`;
 
-    list.length ? list.map(m => {
+    return `
+      <article class="movie">
 
-      const done = watched.includes(m.title);
+        <div class="poster">
+          ${poster}
+        </div>
 
-      return `
+        <button
+          class="check ${done ? "done" : ""}"
+          data-title="${m.title}"
+          aria-label="시청 완료 체크"
+        >${done ? "✓" : ""}</button>
 
-        <article class="movie">
+        <div class="info">
+          <h3>${m.title}</h3>
+          <p>${m.year} · ${m.type} · ${m.role}</p>
+        </div>
 
-          <div class="poster">${m.title}</div>
+      </article>
+    `;
 
-          <button class="check ${done ? "done" : ""}"
-
-            onclick="toggle('${m.title}')">
-
-            ${done ? "✓" : ""}
-
-          </button>
-
-          <div class="info">
-
-            <h3>${m.title}</h3>
-
-            <p>${m.year} · ${m.role}</p>
-
-          </div>
-
-        </article>
-
-      `;
-
-    }).join("") :
-
-    '<div class="empty">검색 결과가 없습니다.</div>';
+  }).join("");
 
 }
 
-function toggle(title) {
+list.addEventListener("click", function(event) {
 
-  watched = watched.includes(title)
+  const button = event.target.closest(".check");
 
-    ? watched.filter(x => x !== title)
+  if (!button) return;
 
-    : [...watched, title];
+  const title = button.dataset.title;
 
-  localStorage.setItem(
+  if (watched.includes(title)) {
+    watched = watched.filter(t => t !== title);
+  } else {
+    watched.push(title);
+  }
 
-    "jujihoon-watched",
-
-    JSON.stringify(watched)
-
-  );
+  localStorage.setItem("watched", JSON.stringify(watched));
 
   render();
 
-}
+});
 
-document.getElementById("search")
+search.addEventListener("input", render);
 
-  .addEventListener("input", render);
+document.querySelectorAll(".filters button").forEach(button => {
 
-document.querySelectorAll(".filters button")
+  button.addEventListener("click", () => {
 
-  .forEach(button => {
+    currentFilter = button.dataset.filter;
 
-    button.addEventListener("click", () => {
+    document.querySelectorAll(".filters button")
+      .forEach(b => b.classList.remove("active"));
 
-      filter = button.dataset.filter;
+    button.classList.add("active");
 
-      document.querySelectorAll(".filters button")
-
-        .forEach(b => b.classList.remove("active"));
-
-      button.classList.add("active");
-
-      render();
-
-    });
+    render();
 
   });
+
+});
 
 render();
 
 </script>
 
 </body>
-
 </html>
